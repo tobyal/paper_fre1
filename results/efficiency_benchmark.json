@@ -1,0 +1,62 @@
+{
+  "mosi": {
+    "CARE-MSA": {
+      "params_total_M": 111.41,
+      "params_non_bert_M": 1.93,
+      "infer_ms_bf16": 32.98,
+      "infer_ms_fp32": 33.76,
+      "peak_vram_mb_bf16": 788.7,
+      "peak_vram_mb_fp32": 638.5
+    },
+    "Baseline-MMT": {
+      "params_total_M": 111.02,
+      "params_non_bert_M": 1.54,
+      "infer_ms_bf16": 28.77,
+      "infer_ms_fp32": 29.92,
+      "peak_vram_mb_bf16": 723.1,
+      "peak_vram_mb_fp32": 623.5
+    },
+    "RECAP (AAAI'26)": {
+      "params_total_M": 196.09,
+      "params_non_bert_M": 86.61,
+      "infer_ms_fp32": 45.09,
+      "peak_vram_mb_fp32": 2185.4
+    },
+    "LNLN (NeurIPS'24)": {
+      "params_total_M": 115.97,
+      "params_non_bert_M": 6.48,
+      "infer_ms_fp32": 90.05,
+      "peak_vram_mb_fp32": 1914.1
+    }
+  },
+  "sims": {
+    "CARE-MSA": {
+      "params_total_M": 104.57,
+      "params_non_bert_M": 2.3,
+      "infer_ms_bf16": 33.15,
+      "infer_ms_fp32": 30.18,
+      "peak_vram_mb_bf16": 750.2,
+      "peak_vram_mb_fp32": 609.1
+    },
+    "Baseline-MMT": {
+      "params_total_M": 104.12,
+      "params_non_bert_M": 1.85,
+      "infer_ms_bf16": 28.59,
+      "infer_ms_fp32": 26.93,
+      "peak_vram_mb_bf16": 699.3,
+      "peak_vram_mb_fp32": 607.1
+    },
+    "RECAP (AAAI'26)": {
+      "params_total_M": 188.91,
+      "params_non_bert_M": 86.64,
+      "infer_ms_fp32": 28.9,
+      "peak_vram_mb_fp32": 1736.1
+    },
+    "LNLN (NeurIPS'24)": {
+      "params_total_M": 109.38,
+      "params_non_bert_M": 7.11,
+      "infer_ms_fp32": 58.23,
+      "peak_vram_mb_fp32": 1453.5
+    }
+  }
+}
