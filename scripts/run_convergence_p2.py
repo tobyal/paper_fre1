@@ -81,8 +81,10 @@ def main():
     VRAM_REQ = {
         (False, "sims"): 3800,
         (False, "mosi"): 4900,
+        (False, "mosei"): 5500,
         (True,  "sims"): 5350,
         (True,  "mosi"): 6650,
+        (True,  "mosei"): 7500,
     }
 
     search_dirs = [

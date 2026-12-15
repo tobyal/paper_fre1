@@ -59,6 +59,7 @@ DEFAULT_EVAL_MASK_SEEDS = [2026, 2027]
 DATASET_SHA1 = {
     "mosi": "5da0b8440fc5a7c3a457859af27458beb993e088",
     "sims": "a00c73e92f66896403c09dbad63e242d5af756f8",
+    "mosei": "db3e2cff4d706a88ee156981c2100975513d4610",
 }
 
 
@@ -224,7 +225,7 @@ def run_eval_only(args):
 def run_train_val(args):
     if not args.val_only:
         raise RuntimeError("Phase 1 Convergence strictly requires --val_only (test-set evaluation is forbidden).")
-    if args.dataset not in ("mosi", "sims"):
+    if args.dataset not in ("mosi", "sims", "mosei"):
         raise ValueError(f"Phase 1 Convergence only permits mosi or sims, got {args.dataset}")
 
     t0 = time.time()
@@ -490,7 +491,7 @@ def run_train_val(args):
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("--config", type=str, default=None)
-    p.add_argument("--dataset", type=str, default=None, choices=["mosi", "sims"])
+    p.add_argument("--dataset", type=str, default=None, choices=["mosi", "sims", "mosei"])
     p.add_argument("--seed", type=int, default=1111)
     p.add_argument("--epochs", type=int, default=45)
     p.add_argument("--val_only", action="store_true", default=True)
