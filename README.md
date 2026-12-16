@@ -59,3 +59,36 @@ python exp_code/train_care.py --preset v3_mlm_lnlnsched --dataset mosi_hubert --
 # CARE-MSA-DeID (Dynamic Delta + Visual-GRL) on HuBERT + MARLIN
 python exp_code/care_deid.py --preset deid_delta_grl --dataset mosi_ssl --seed 1111 --out results/repro_deid_mosi_ssl.json
 ```
+
+---
+
+## Controlled Model Convergence Study (Phase 0–3 & Frozen One-Shot Evaluation)
+
+To rigorously isolate which mechanisms genuinely drive missing-modality robustness (independent of foundation engineering or test-set selection bias), we conducted a strictly validation-only **Controlled Model Convergence** study (**120 validation-only runs**: Phase 1 $2^3$ full factorial, Phase 2 internal mechanism dissection P2A–P2C + 5-seed confirmation P2D, Phase 3 MOSEI 3-seed validation transfer), followed by a single **One-Shot Frozen Test-Set Evaluation** across **62 frozen checkpoints** (`Protocol A / B / C`, exact match to `eval_harness.py`).
+
+### Convergence Reports & Protocols
+- 📋 **Convergence Protocol**: [CONVERGENCE_PROGRAM.md](./CONVERGENCE_PROGRAM.md)
+- 📊 **Phase 0 & Phase 1 Report** ($2^3$ Full Factorial & Repository Audit): [results/convergence/PHASE1_CONVERGENCE_REPORT.md](./results/convergence/PHASE1_CONVERGENCE_REPORT.md)
+- 🔬 **Phase 2 Report** (P2A–P2C Internal Dissection & 5-Seed Validation Confirmation): [results/convergence/PHASE2_CONVERGENCE_REPORT.md](./results/convergence/PHASE2_CONVERGENCE_REPORT.md)
+- 🏁 **Phase 3 & Final Frozen Test Report** (MOSEI 3-Seed Validation + Protocol A/B/C Test Tables & Figures): [results/convergence/FINAL_EVALUATION_REPORT.md](./results/convergence/FINAL_EVALUATION_REPORT.md)
+
+### Frozen One-Shot Test-Set Summary (Protocol A / B / C, Apples-to-Apples)
+
+| Dataset (Seeds) | Method | Active Non-BERT | Proto A MAE ↓ | Proto A High ↓ | Proto A Corr ↑ | Proto B MAE ↓ | Proto C Noisy ↓ |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| **CMU-MOSI (5s)** | `C000` (Foundation) | `1.53M` | `1.0661 ± 0.0375` | `1.3276` | `0.5407` | `1.1161` | `1.1390` |
+| **CMU-MOSI (5s)** | `P2A_C100_plain` | `1.80M` | `1.0688 ± 0.0193` | `1.3288` | `0.5380` | `1.1026` | `1.1765` |
+| **CMU-MOSI (5s)** | `CARE-Lite` (`P2B_C011_comp_rec`) | `1.63M` | `1.0571 ± 0.0221` | `1.3099` | `0.5393` | `1.1042` | `1.1140` |
+| **CMU-MOSI (5s)** | **`C111` (Full CARE-MSA)** | `1.93M` | **`1.0466 ± 0.0122`** | **`1.2927`** | **`0.5424`** | **`1.0885`** | **`1.0929`** |
+| **CH-SIMS (5s)** | `C000` (Foundation) | `1.89M` | `0.4328 ± 0.0054` | `0.4993` | `0.5552` | `0.4695` | `0.4562` |
+| **CH-SIMS (5s)** | **`P2A_C100_plain`** | `2.16M` | **`0.4170 ± 0.0050`** | **`0.4786`** | **`0.5884`** | **`0.4641`** | `0.4593` |
+| **CH-SIMS (5s)** | `CARE-Lite` (`P2B_C011_comp_rec`) | `2.00M` | `0.4258 ± 0.0061` | `0.4861` | `0.5764` | `0.4661` | `0.4515` |
+| **CH-SIMS (5s)** | `C111` (Full CARE-MSA) | `2.30M` | `0.4237 ± 0.0101` | `0.4846` | `0.5829` | `0.4657` | **`0.4470`** |
+| **CMU-MOSEI (3s)** | `C000` (Foundation) | `1.57M` | `0.6297 ± 0.0008` | `0.7334` | `0.6278` | `0.6710` | `0.6324` |
+| **CMU-MOSEI (3s)** | `CARE-Lite` (`P2B_C011_comp_rec`) | `1.68M` | `0.6265 ± 0.0043` | `0.7298` | `0.6346` | `0.6676` | `0.6352` |
+| **CMU-MOSEI (3s)** | **`C111` (Full CARE-MSA)** | `1.97M` | **`0.6257 ± 0.0038`** | **`0.7277`** | **`0.6348`** | **`0.6654`** | **`0.6302`** |
+
+### Publication Figures
+- ![Protocol A Curves](./results/convergence/figures/fig1_protocolA_curves.png)
+- ![Protocol B Modality Subsets](./results/convergence/figures/fig2_protocolB_subsets.png)
+- ![R×U Conflict and Cross-Benchmark Gains](./results/convergence/figures/fig3_mechanism_and_gains.png)
