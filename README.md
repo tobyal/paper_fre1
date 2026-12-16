@@ -92,3 +92,17 @@ To rigorously isolate which mechanisms genuinely drive missing-modality robustne
 - ![Protocol A Curves](./results/convergence/figures/fig1_protocolA_curves.png)
 - ![Protocol B Modality Subsets](./results/convergence/figures/fig2_protocolB_subsets.png)
 - ![R×U Conflict and Cross-Benchmark Gains](./results/convergence/figures/fig3_mechanism_and_gains.png)
+
+### Phase 4: Mechanistic Diagnosis (4A) & Architecture Refinement (4B)
+- 📋 **Phase 4 Protocol**: [PHASE4_PROGRAM.md](./PHASE4_PROGRAM.md)
+- 🔍 **Repository & Checkpoint Audit** (50/50 consistent): [results/convergence/phase4/audit/phase4_repository_audit.md](./results/convergence/phase4/audit/phase4_repository_audit.md)
+- 🧪 **Phase 4A Mechanistic Report** (Calibration, Dependency, Reconstruction, Scale-Aware Noise): [results/convergence/phase4/PHASE4A_MECHANISM_REPORT.md](./results/convergence/phase4/PHASE4A_MECHANISM_REPORT.md)
+- 🏁 **Phase 4B Refinement Report** (`F01 / F02 / F03` 12 validation-only runs & H1/H2/H3 verdicts): [results/convergence/phase4/PHASE4_REFINEMENT_REPORT.md](./results/convergence/phase4/PHASE4_REFINEMENT_REPORT.md)
+
+| Config (2-Seed Val) | Recovery | Supervision | Uncertainty Source | MOSI Val MAE ↓ | CH-SIMS Val MAE ↓ | Avg vs `C111` |
+| :--- | :--- | :--- | :--- | :---: | :---: | :---: |
+| `C111` (Ref) | Original CM-MLR | Full (`comp+rec+distill+rel`) | Post-Recovery | `1.0292 ± 0.0118` | `0.4234 ± 0.0060` | `0.00%` |
+| `CARE-Lite` (Ref) | None (`R=0`) | `comp+rec` | Modality-Isolated | `1.0318 ± 0.0028` | `0.4171 ± 0.0039` | `-0.63%` |
+| `F01` | Original CM-MLR | `comp+rec` | Post-Recovery | `1.0303 ± 0.0122` | `0.4221 ± 0.0074` | `-0.12%` |
+| **`F02`** | **Plain Recovery** | **`comp+rec`** | **Post-Recovery** | **`1.0215 ± 0.0160`** | **`0.4171 ± 0.0034`** | **`-1.13%`** |
+| `F03` | Plain Recovery | `comp+rec` | Pre-Recovery (Isolated) | `1.0457 ± 0.0033` | **`0.4151 ± 0.0046`** | `-0.19%` |
