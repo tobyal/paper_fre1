@@ -1,0 +1,252 @@
+{
+  "checks": {
+    "1_f02_ckpt_load": {
+      "loaded_strict": true,
+      "best_val_epoch": 31,
+      "passed": true
+    },
+    "2_config_diffs": {
+      "G01_vs_F02": {
+        "config_name": [
+          "F02",
+          "G01"
+        ],
+        "use_beta_nll": [
+          null,
+          true
+        ],
+        "use_branch_prediction": [
+          null,
+          true
+        ],
+        "use_branch_supervision": [
+          null,
+          true
+        ],
+        "use_complete_branch": [
+          null,
+          true
+        ],
+        "use_cons_gate": [
+          true,
+          false
+        ],
+        "use_local_reconstruction": [
+          null,
+          true
+        ],
+        "use_ranking_loss": [
+          null,
+          true
+        ],
+        "use_syn_fusion": [
+          true,
+          false
+        ],
+        "use_variance_head": [
+          null,
+          true
+        ],
+        "use_variance_routing": [
+          null,
+          true
+        ]
+      },
+      "G02_vs_G01": {
+        "config_name": [
+          "G01",
+          "G02"
+        ],
+        "use_ranking_loss": [
+          true,
+          false
+        ],
+        "use_variance_routing": [
+          true,
+          false
+        ]
+      },
+      "G03_vs_G02": {
+        "config_name": [
+          "G02",
+          "G03"
+        ],
+        "use_beta_nll": [
+          true,
+          false
+        ],
+        "use_variance_head": [
+          true,
+          false
+        ]
+      },
+      "G04_vs_G03": {
+        "adaptive_rule_reason": [
+          null,
+          "G03 degraded vs F02 across both datasets (MOSI +1.62% [2/2 worse, fails 1% tol], SIMS +0.76% [2/2 worse], avg +1.19%). Among {F02, G01, G02}, G02 is selected as the unified parent (MOSI +0.40%/Corr +0.0088, SIMS -0.36%/Corr +0.0098, overall +0.02%, TolOK on both datasets, dominates G01 4/4, -282K non-BERT params & -2 Transformer layers)."
+        ],
+        "adaptive_rule_triggered": [
+          null,
+          true
+        ],
+        "config_id": [
+          null,
+          "G04"
+        ],
+        "config_name": [
+          "G03",
+          "G02"
+        ],
+        "use_beta_nll": [
+          false,
+          true
+        ],
+        "use_local_reconstruction": [
+          true,
+          false
+        ],
+        "use_variance_head": [
+          false,
+          true
+        ],
+        "w_rec": [
+          0.3,
+          0.0
+        ]
+      },
+      "G05_vs_G04": {
+        "adaptive_rule_reason": [
+          "G03 degraded vs F02 across both datasets (MOSI +1.62% [2/2 worse, fails 1% tol], SIMS +0.76% [2/2 worse], avg +1.19%). Among {F02, G01, G02}, G02 is selected as the unified parent (MOSI +0.40%/Corr +0.0088, SIMS -0.36%/Corr +0.0098, overall +0.02%, TolOK on both datasets, dominates G01 4/4, -282K non-BERT params & -2 Transformer layers).",
+          "Derived from G04 (whose unified parent is G02 under Section 4.1 adaptive rule)."
+        ],
+        "config_id": [
+          "G04",
+          "G05"
+        ],
+        "use_complete_branch": [
+          true,
+          false
+        ],
+        "use_priv_distill": [
+          true,
+          false
+        ],
+        "w_comp_task": [
+          0.5,
+          0.0
+        ]
+      },
+      "passed": true
+    },
+    "3_shared_init_parity": {
+      "max_diffs_vs_F02": {
+        "G01": 0.0,
+        "G02": 0.0,
+        "G03": 0.0,
+        "G04": 0.0,
+        "G05": 0.0
+      },
+      "passed": true
+    },
+    "7_mask_and_loader_determinism": {
+      "passed": true
+    },
+    "4_5_6_8_10_12_models_losses_grads_avg": {
+      "details": {
+        "G01": {
+          "loss": 1.77583,
+          "active_losses": [
+            "task_loss",
+            "branch_beta_nll_loss",
+            "branch_sl1_loss",
+            "ranking_loss",
+            "complete_task_loss",
+            "complete_branch_aux_loss",
+            "reconstruction_loss"
+          ],
+          "inactive_losses": [],
+          "tr_active_nb": 1633428,
+          "inf_active_nb": 1633428,
+          "uniform_avg_max_diff": null
+        },
+        "G02": {
+          "loss": 1.81556,
+          "active_losses": [
+            "task_loss",
+            "branch_beta_nll_loss",
+            "branch_sl1_loss",
+            "complete_task_loss",
+            "complete_branch_aux_loss",
+            "reconstruction_loss"
+          ],
+          "inactive_losses": [
+            "ranking_loss"
+          ],
+          "tr_active_nb": 1633421,
+          "inf_active_nb": 1633034,
+          "uniform_avg_max_diff": 0.0
+        },
+        "G03": {
+          "loss": 1.50984,
+          "active_losses": [
+            "task_loss",
+            "branch_sl1_loss",
+            "complete_task_loss",
+            "complete_branch_aux_loss",
+            "reconstruction_loss"
+          ],
+          "inactive_losses": [
+            "branch_beta_nll_loss",
+            "ranking_loss"
+          ],
+          "tr_active_nb": 1633034,
+          "inf_active_nb": 1633034,
+          "uniform_avg_max_diff": 0.0
+        },
+        "G04": {
+          "loss": 1.53303,
+          "active_losses": [
+            "task_loss",
+            "branch_beta_nll_loss",
+            "branch_sl1_loss",
+            "complete_task_loss",
+            "complete_branch_aux_loss"
+          ],
+          "inactive_losses": [
+            "ranking_loss",
+            "reconstruction_loss"
+          ],
+          "tr_active_nb": 1633421,
+          "inf_active_nb": 1633034,
+          "uniform_avg_max_diff": 0.0
+        },
+        "G05": {
+          "loss": 1.04496,
+          "active_losses": [
+            "task_loss",
+            "branch_beta_nll_loss",
+            "branch_sl1_loss"
+          ],
+          "inactive_losses": [
+            "ranking_loss",
+            "complete_task_loss",
+            "complete_branch_aux_loss",
+            "reconstruction_loss"
+          ],
+          "tr_active_nb": 1633421,
+          "inf_active_nb": 1633034,
+          "uniform_avg_max_diff": 0.0
+        }
+      },
+      "passed": true
+    },
+    "9_checkpoint_reload_parity": {
+      "max_diff": 0.0,
+      "passed": true
+    },
+    "11_val_only_guard": {
+      "passed": true
+    }
+  },
+  "all_passed": true
+}

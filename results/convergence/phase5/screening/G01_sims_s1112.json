@@ -1,0 +1,342 @@
+{
+  "experiment_id": "G01_sims_s1112",
+  "git_commit": "590bdae",
+  "dataset": "sims",
+  "training_seed": 1112,
+  "evaluation_mask_seeds": [
+    2026,
+    2027
+  ],
+  "full_config": {
+    "epochs": 45,
+    "batch_size": 64,
+    "hidden_dim": 128,
+    "num_tokens": 8,
+    "heads": 4,
+    "dropout": 0.2,
+    "rec_depth": 2,
+    "fuse_depth": 2,
+    "lr_bert": 2e-05,
+    "lr_head": 0.0003,
+    "weight_decay": 0.01,
+    "ema_decay": 0.985,
+    "bf16": true,
+    "train_mode": "lnln",
+    "whole_drop_prob": 0.1,
+    "use_input_norm": true,
+    "text_mask_mode": "mlm_mask",
+    "use_multilayer_bert": true,
+    "use_masked_moments": true,
+    "use_cls_anchor": true,
+    "use_corr_loss": true,
+    "use_syn_fusion": false,
+    "w_corr": 0.1,
+    "w_comp_task": 0.5,
+    "w_rec": 0.3,
+    "w_distill": 0.0,
+    "w_rel": 0.0,
+    "w_uni": 0.25,
+    "w_rank": 0.1,
+    "config_name": "G01",
+    "factors": {
+      "R": 1,
+      "D": 1,
+      "U": 1
+    },
+    "use_cm_mlr": true,
+    "use_priv_distill": true,
+    "use_evidential": true,
+    "use_cons_gate": false,
+    "phase": "5B",
+    "description": "F02 minus Synergy Fusion & Consensus Gate (y = sum(pi * mu))",
+    "use_rec_comp_bias": false,
+    "use_rec_comp_gate": false,
+    "uncertainty_source": "post_recovery",
+    "use_branch_prediction": true,
+    "use_branch_supervision": true,
+    "use_variance_head": true,
+    "use_beta_nll": true,
+    "use_variance_routing": true,
+    "use_ranking_loss": true,
+    "use_complete_branch": true,
+    "use_local_reconstruction": true,
+    "parent_config": "F02",
+    "bert_pretrained": "bert-base-chinese",
+    "input_length": [
+      39,
+      55,
+      400
+    ],
+    "input_dims": [
+      768,
+      709,
+      33
+    ]
+  },
+  "dataset_version": {
+    "path": "/mnt/sda/ubuntu/lkx/papers/paper_fre1/data/sims/unaligned_39.pkl",
+    "sha1": "a00c73e92f66896403c09dbad63e242d5af756f8"
+  },
+  "best_val_epoch": 34,
+  "checkpoint_type": "ema",
+  "checkpoint_path": "/mnt/sda/ubuntu/lkx/papers/paper_fre1/results/convergence/phase5/checkpoints/G01_sims_s1112.pt",
+  "checkpoint_reload_mae_diff": 0.0,
+  "checkpoint_selection_metrics": {
+    "Mult_acc_2": 76.9189,
+    "Mult_acc_3": 65.4606,
+    "Mult_acc_5": 41.3926,
+    "F1_true": 77.219,
+    "F1_legacy": 76.6187,
+    "MAE": 0.4049,
+    "Corr": 0.6313
+  },
+  "architecture_selection_metrics": {
+    "Mult_acc_2": 74.4189,
+    "Mult_acc_3": 64.1338,
+    "Mult_acc_5": 41.0526,
+    "F1_true": 74.6582,
+    "F1_legacy": 74.1796,
+    "MAE": 0.4219,
+    "Corr": 0.5889
+  },
+  "per_mask_seed_avg": {
+    "2026": {
+      "Mult_acc_2": 73.6184,
+      "Mult_acc_3": 63.443,
+      "Mult_acc_5": 40.2412,
+      "F1_true": 73.8708,
+      "F1_legacy": 73.3661,
+      "MAE": 0.4263,
+      "Corr": 0.5807
+    },
+    "2027": {
+      "Mult_acc_2": 75.2193,
+      "Mult_acc_3": 64.8246,
+      "Mult_acc_5": 41.864,
+      "F1_true": 75.4455,
+      "F1_legacy": 74.993,
+      "MAE": 0.4174,
+      "Corr": 0.5971
+    }
+  },
+  "per_rate_metrics": {
+    "0.0": {
+      "Mult_acc_2": 77.193,
+      "Mult_acc_3": 68.2018,
+      "Mult_acc_5": 42.3246,
+      "F1_true": 77.7095,
+      "F1_legacy": 76.6764,
+      "MAE": 0.3845,
+      "Corr": 0.6641
+    },
+    "0.1": {
+      "Mult_acc_2": 75.6579,
+      "Mult_acc_3": 67.6535,
+      "Mult_acc_5": 43.2018,
+      "F1_true": 76.096,
+      "F1_legacy": 75.2198,
+      "MAE": 0.3879,
+      "Corr": 0.6585
+    },
+    "0.2": {
+      "Mult_acc_2": 75.8772,
+      "Mult_acc_3": 67.1053,
+      "Mult_acc_5": 43.8597,
+      "F1_true": 76.3781,
+      "F1_legacy": 75.3763,
+      "MAE": 0.3929,
+      "Corr": 0.639
+    },
+    "0.3": {
+      "Mult_acc_2": 74.4518,
+      "Mult_acc_3": 66.4474,
+      "Mult_acc_5": 43.8597,
+      "F1_true": 74.9188,
+      "F1_legacy": 73.9848,
+      "MAE": 0.4026,
+      "Corr": 0.6202
+    },
+    "0.4": {
+      "Mult_acc_2": 74.4518,
+      "Mult_acc_3": 66.2281,
+      "Mult_acc_5": 44.5175,
+      "F1_true": 74.9659,
+      "F1_legacy": 73.9376,
+      "MAE": 0.4054,
+      "Corr": 0.615
+    },
+    "0.5": {
+      "Mult_acc_2": 73.6842,
+      "Mult_acc_3": 62.829,
+      "Mult_acc_5": 40.8992,
+      "F1_true": 74.1577,
+      "F1_legacy": 73.2107,
+      "MAE": 0.426,
+      "Corr": 0.5857
+    },
+    "0.6": {
+      "Mult_acc_2": 73.7938,
+      "Mult_acc_3": 62.3903,
+      "Mult_acc_5": 39.4737,
+      "F1_true": 74.0714,
+      "F1_legacy": 73.5163,
+      "MAE": 0.4319,
+      "Corr": 0.5781
+    },
+    "0.7": {
+      "Mult_acc_2": 74.2325,
+      "Mult_acc_3": 62.3903,
+      "Mult_acc_5": 38.9254,
+      "F1_true": 74.3471,
+      "F1_legacy": 74.1178,
+      "MAE": 0.4358,
+      "Corr": 0.5696
+    },
+    "0.8": {
+      "Mult_acc_2": 73.9035,
+      "Mult_acc_3": 61.1842,
+      "Mult_acc_5": 38.1579,
+      "F1_true": 73.7363,
+      "F1_legacy": 74.0707,
+      "MAE": 0.4562,
+      "Corr": 0.5237
+    },
+    "0.9": {
+      "Mult_acc_2": 70.9429,
+      "Mult_acc_3": 56.9079,
+      "Mult_acc_5": 35.307,
+      "F1_true": 70.2008,
+      "F1_legacy": 71.6851,
+      "MAE": 0.4954,
+      "Corr": 0.4348
+    }
+  },
+  "band_metrics": {
+    "clean_0.0": {
+      "Mult_acc_2": 77.193,
+      "Mult_acc_3": 68.2018,
+      "Mult_acc_5": 42.3246,
+      "F1_true": 77.7095,
+      "F1_legacy": 76.6764,
+      "MAE": 0.3845,
+      "Corr": 0.6641
+    },
+    "low_0.1_0.3": {
+      "Mult_acc_2": 75.329,
+      "Mult_acc_3": 67.0687,
+      "Mult_acc_5": 43.6404,
+      "F1_true": 75.7976,
+      "F1_legacy": 74.8603,
+      "MAE": 0.3945,
+      "Corr": 0.6392
+    },
+    "medium_0.4_0.6": {
+      "Mult_acc_2": 73.9766,
+      "Mult_acc_3": 63.8158,
+      "Mult_acc_5": 41.6301,
+      "F1_true": 74.3983,
+      "F1_legacy": 73.5549,
+      "MAE": 0.4211,
+      "Corr": 0.5929
+    },
+    "high_0.7_0.9": {
+      "Mult_acc_2": 73.0263,
+      "Mult_acc_3": 60.1608,
+      "Mult_acc_5": 37.4634,
+      "F1_true": 72.7614,
+      "F1_legacy": 73.2912,
+      "MAE": 0.4625,
+      "Corr": 0.5094
+    },
+    "extreme_0.8_0.9": {
+      "Mult_acc_2": 72.4232,
+      "Mult_acc_3": 59.046,
+      "Mult_acc_5": 36.7325,
+      "F1_true": 71.9685,
+      "F1_legacy": 72.8779,
+      "MAE": 0.4758,
+      "Corr": 0.4793
+    }
+  },
+  "loss_diagnostics": {
+    "at_best_val_epoch": {
+      "task_loss": 0.15427,
+      "branch_beta_nll_loss": -0.18083,
+      "branch_sl1_loss": 0.08088,
+      "ranking_loss": 0.11307,
+      "complete_task_loss": -0.05884,
+      "complete_branch_aux_loss": -0.30533,
+      "reconstruction_loss": 0.17984,
+      "total_loss": 0.16512
+    },
+    "at_final_epoch": {
+      "task_loss": 0.13373,
+      "branch_beta_nll_loss": -0.1966,
+      "branch_sl1_loss": 0.0728,
+      "ranking_loss": 0.11007,
+      "complete_task_loss": -0.07149,
+      "complete_branch_aux_loss": -0.31505,
+      "reconstruction_loss": 0.1731,
+      "total_loss": 0.12998
+    }
+  },
+  "parameter_counts": {
+    "total_parameters": 104566297,
+    "non_bert_parameters": 2298649,
+    "active_parameters": 104268180,
+    "active_non_bert_parameters": 2000532,
+    "inference_active_non_bert_parameters": 2000532,
+    "inactive_parameter_names": [
+      "rec_key_bias_scale",
+      "rec_alpha_keep",
+      "fuse_token",
+      "fuse_key_bias_scale",
+      "rec_delta_refine.weight",
+      "rec_delta_refine.bias",
+      "fuse_blocks.0.norm1.weight",
+      "fuse_blocks.0.norm1.bias",
+      "fuse_blocks.0.attn.q_proj.weight",
+      "fuse_blocks.0.attn.k_proj.weight",
+      "fuse_blocks.0.attn.v_proj.weight",
+      "fuse_blocks.0.attn.out_proj.weight",
+      "fuse_blocks.0.attn.out_proj.bias",
+      "fuse_blocks.0.norm2.weight",
+      "fuse_blocks.0.norm2.bias",
+      "fuse_blocks.0.ffn.0.weight",
+      "fuse_blocks.0.ffn.0.bias",
+      "fuse_blocks.0.ffn.3.weight",
+      "fuse_blocks.0.ffn.3.bias",
+      "fuse_blocks.1.norm1.weight",
+      "fuse_blocks.1.norm1.bias",
+      "fuse_blocks.1.attn.q_proj.weight",
+      "fuse_blocks.1.attn.k_proj.weight",
+      "fuse_blocks.1.attn.v_proj.weight",
+      "fuse_blocks.1.attn.out_proj.weight",
+      "fuse_blocks.1.attn.out_proj.bias",
+      "fuse_blocks.1.norm2.weight",
+      "fuse_blocks.1.norm2.bias",
+      "fuse_blocks.1.ffn.0.weight",
+      "fuse_blocks.1.ffn.0.bias",
+      "fuse_blocks.1.ffn.3.weight",
+      "fuse_blocks.1.ffn.3.bias",
+      "fuse_norm.weight",
+      "fuse_norm.bias",
+      "syn_pred_head.0.weight",
+      "syn_pred_head.0.bias",
+      "syn_pred_head.3.weight",
+      "syn_pred_head.3.bias",
+      "cons_gate.0.weight",
+      "cons_gate.0.bias",
+      "cons_gate.2.weight",
+      "cons_gate.2.bias"
+    ]
+  },
+  "total_parameters": 104566297,
+  "non_bert_parameters": 2298649,
+  "active_parameters": 104268180,
+  "active_non_bert_parameters": 2000532,
+  "inference_active_non_bert_parameters": 2000532,
+  "peak_gpu_memory_mb": 4797.21,
+  "training_seconds": 541.57,
+  "status": "completed"
+}

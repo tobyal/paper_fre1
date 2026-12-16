@@ -106,3 +106,9 @@ To rigorously isolate which mechanisms genuinely drive missing-modality robustne
 | `F01` | Original CM-MLR | `comp+rec` | Post-Recovery | `1.0303 ± 0.0122` | `0.4221 ± 0.0074` | `-0.12%` |
 | **`F02`** | **Plain Recovery** | **`comp+rec`** | **Post-Recovery** | **`1.0215 ± 0.0160`** | **`0.4171 ± 0.0034`** | **`-1.13%`** |
 | `F03` | Plain Recovery | `comp+rec` | Pre-Recovery (Isolated) | `1.0457 ± 0.0033` | **`0.4151 ± 0.0046`** | `-0.19%` |
+
+### Phase 5: Core Mechanism Convergence & Minimal Effective Architecture (Val-Only)
+- **Report**: [`results/convergence/phase5/PHASE5_CONVERGENCE_REPORT.md`](results/convergence/phase5/PHASE5_CONVERGENCE_REPORT.md)
+- **Implementation**: `exp_code/care_minimal.py`, `exp_code/train_minimal.py`, `configs/convergence/phase5/G01..G05.json`
+- **Diagnostics & Benchmarks**: `scripts/phase5a_inference_ablation.py`, `scripts/phase5a_branch_and_grad.py`, `scripts/preflight_phase5.py`, `scripts/run_phase5.py`, `scripts/summarize_phase5.py`
+- **Summary Artifacts**: `results/convergence/phase5/phase5_summary.json`, `results/convergence/phase5/phase5_paired_comparisons.csv`, `results/convergence/phase5/phase5_complexity_summary.csv`, `results/convergence/phase5/ledger.csv`

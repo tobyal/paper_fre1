@@ -27,3 +27,5 @@ results/convergence/checkpoints/
 results/convergence/phase4/checkpoints/
 results/convergence/phase4/logs/
 *.npz
+results/convergence/phase5/checkpoints/
+results/convergence/phase5/logs/
