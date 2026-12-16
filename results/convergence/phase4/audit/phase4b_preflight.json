@@ -1,0 +1,197 @@
+{
+  "checks": {
+    "1_config_diffs": {
+      "F01_vs_C111": {
+        "config_name": [
+          "C111",
+          "F01"
+        ],
+        "description": [
+          null,
+          "Full original CM-MLR recovery + simplified supervision (comp_task + local_rec only) + post-recovery uncertainty"
+        ],
+        "phase": [
+          null,
+          "4B"
+        ],
+        "uncertainty_source": [
+          null,
+          "post_recovery"
+        ],
+        "use_rec_comp_bias": [
+          null,
+          true
+        ],
+        "use_rec_comp_gate": [
+          null,
+          true
+        ],
+        "w_distill": [
+          0.25,
+          0.0
+        ],
+        "w_rel": [
+          0.2,
+          0.0
+        ]
+      },
+      "F02_vs_F01": {
+        "config_name": [
+          "F01",
+          "F02"
+        ],
+        "description": [
+          "Full original CM-MLR recovery + simplified supervision (comp_task + local_rec only) + post-recovery uncertainty",
+          "Plain cross-modal recovery (no comp bias/gate/refine) + simplified supervision + post-recovery uncertainty"
+        ],
+        "use_rec_comp_bias": [
+          true,
+          false
+        ],
+        "use_rec_comp_gate": [
+          true,
+          false
+        ]
+      },
+      "F03_vs_F02": {
+        "config_name": [
+          "F02",
+          "F03"
+        ],
+        "description": [
+          "Plain cross-modal recovery (no comp bias/gate/refine) + simplified supervision + post-recovery uncertainty",
+          "Plain cross-modal recovery + simplified supervision + pre-recovery modality-isolated uncertainty (decoupled u_rel vs u_fuse)"
+        ],
+        "uncertainty_source": [
+          "post_recovery",
+          "pre_recovery"
+        ]
+      },
+      "passed": true
+    },
+    "7_shared_init_parity": {
+      "max_diffs_vs_C111": {
+        "F01": 0.0,
+        "F02": 0.0,
+        "F03": 0.0
+      },
+      "passed": true
+    },
+    "8_dataloader_determinism": {
+      "passed": true
+    },
+    "2_3_4_5_6_smoke_stability_losses_params": {
+      "details": {
+        "F01": {
+          "loss": 1.80559,
+          "active_losses": [
+            "task_loss",
+            "complete_task_loss",
+            "reconstruction_loss",
+            "uncertainty_loss",
+            "ranking_loss"
+          ],
+          "inactive_losses": [
+            "distillation_loss",
+            "relational_loss"
+          ],
+          "active_non_bert": 1931545,
+          "inactive_param_count": 0
+        },
+        "F02": {
+          "loss": 1.76184,
+          "active_losses": [
+            "task_loss",
+            "complete_task_loss",
+            "reconstruction_loss",
+            "uncertainty_loss",
+            "ranking_loss"
+          ],
+          "inactive_losses": [
+            "distillation_loss",
+            "relational_loss"
+          ],
+          "active_non_bert": 1915031,
+          "inactive_param_count": 4
+        },
+        "F03": {
+          "loss": 1.82711,
+          "active_losses": [
+            "task_loss",
+            "complete_task_loss",
+            "reconstruction_loss",
+            "uncertainty_loss",
+            "ranking_loss"
+          ],
+          "inactive_losses": [
+            "distillation_loss",
+            "relational_loss"
+          ],
+          "active_non_bert": 1915031,
+          "inactive_param_count": 4
+        }
+      },
+      "passed": true
+    },
+    "9_checkpoint_reload_parity": {
+      "max_diff": 0.0,
+      "passed": true
+    },
+    "10_val_only_guard": {
+      "rejected_no_val_only": true,
+      "passed": true
+    },
+    "11_12_f03_isolation_and_fusion": {
+      "details": {
+        "F02": {
+          "L": {
+            "uni_mu_max_diff": 0.05808138847351074,
+            "uni_var_max_diff": 0.06306475400924683,
+            "hat_latent_max_diff": 0.4518430233001709,
+            "z_fused_max_diff": 2.3074679374694824,
+            "pred_max_diff": 0.282678484916687
+          },
+          "A": {
+            "uni_mu_max_diff": 0.08777618408203125,
+            "uni_var_max_diff": 0.04143792390823364,
+            "hat_latent_max_diff": 0.5349329113960266,
+            "z_fused_max_diff": 2.094033718109131,
+            "pred_max_diff": 0.22218307852745056
+          },
+          "V": {
+            "uni_mu_max_diff": 0.09976339340209961,
+            "uni_var_max_diff": 0.03334921598434448,
+            "hat_latent_max_diff": 0.3907248377799988,
+            "z_fused_max_diff": 1.6821330785751343,
+            "pred_max_diff": 0.209021657705307
+          }
+        },
+        "F03": {
+          "L": {
+            "uni_mu_max_diff": 0.0,
+            "uni_var_max_diff": 0.0,
+            "hat_latent_max_diff": 0.4518430233001709,
+            "z_fused_max_diff": 2.402632236480713,
+            "pred_max_diff": 0.2855782210826874
+          },
+          "A": {
+            "uni_mu_max_diff": 0.0,
+            "uni_var_max_diff": 0.0,
+            "hat_latent_max_diff": 0.5349329113960266,
+            "z_fused_max_diff": 2.045562267303467,
+            "pred_max_diff": 0.24308863282203674
+          },
+          "V": {
+            "uni_mu_max_diff": 0.0,
+            "uni_var_max_diff": 0.0,
+            "hat_latent_max_diff": 0.3907248377799988,
+            "z_fused_max_diff": 1.6962493658065796,
+            "pred_max_diff": 0.17257878184318542
+          }
+        }
+      },
+      "passed": true
+    }
+  },
+  "all_passed": true
+}

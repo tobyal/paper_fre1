@@ -24,3 +24,6 @@ __pycache__/
 .DS_Store
 results/convergence/logs/
 results/convergence/checkpoints/
+results/convergence/phase4/checkpoints/
+results/convergence/phase4/logs/
+*.npz
