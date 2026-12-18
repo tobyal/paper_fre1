@@ -1,0 +1,55 @@
+{
+  "1_g02_reload_ok": true,
+  "2_g06_init_and_param_parity": {
+    "max_wdiff": 0.0,
+    "active_nb": 1633421
+  },
+  "3_g06_zero_cross_modal_leakage": {
+    "L": {
+      "hat": 0.0,
+      "mu": 0.0,
+      "var": 0.0,
+      "comp_hat": 0.0
+    },
+    "A": {
+      "hat": 0.0,
+      "mu": 0.0,
+      "var": 0.0,
+      "comp_hat": 0.0
+    },
+    "V": {
+      "hat": 0.0,
+      "mu": 0.0,
+      "var": 0.0,
+      "comp_hat": 0.0
+    }
+  },
+  "4_g02_fixedvar_ok": {
+    "diag": {
+      "task_loss": 0.848552942276001,
+      "branch_beta_nll_loss": 0.5120824575424194,
+      "branch_sl1_loss": 0.3785558342933655,
+      "ranking_loss": "inactive",
+      "complete_task_loss": 1.0143554210662842,
+      "complete_branch_aux_loss": 0.8055139780044556,
+      "reconstruction_loss": 0.3071497678756714,
+      "total_loss": 1.6705352067947388
+    },
+    "var_row_max_grad": 0.0
+  },
+  "5_mosei_smoke_ok": {
+    "epochs": 10,
+    "diag": {
+      "task_loss": 0.6732162237167358,
+      "branch_beta_nll_loss": 0.26833322644233704,
+      "branch_sl1_loss": 0.3059777319431305,
+      "ranking_loss": "inactive",
+      "complete_task_loss": 0.8299311399459839,
+      "complete_branch_aux_loss": 0.5988222360610962,
+      "reconstruction_loss": 0.5857254266738892,
+      "total_loss": 1.4074771404266357
+    },
+    "n_train": 16326,
+    "n_valid": 1871
+  }
+}

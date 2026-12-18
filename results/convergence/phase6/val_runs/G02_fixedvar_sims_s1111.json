@@ -1,0 +1,346 @@
+{
+  "experiment_id": "G02_fixedvar_sims_s1111",
+  "git_commit": "6d4cd64",
+  "dataset": "sims",
+  "training_seed": 1111,
+  "evaluation_mask_seeds": [
+    2026,
+    2027
+  ],
+  "full_config": {
+    "epochs": 45,
+    "batch_size": 64,
+    "hidden_dim": 128,
+    "num_tokens": 8,
+    "heads": 4,
+    "dropout": 0.2,
+    "rec_depth": 2,
+    "fuse_depth": 2,
+    "lr_bert": 2e-05,
+    "lr_head": 0.0003,
+    "weight_decay": 0.01,
+    "ema_decay": 0.985,
+    "bf16": true,
+    "train_mode": "lnln",
+    "whole_drop_prob": 0.1,
+    "use_input_norm": true,
+    "text_mask_mode": "mlm_mask",
+    "use_multilayer_bert": true,
+    "use_masked_moments": true,
+    "use_cls_anchor": true,
+    "use_corr_loss": true,
+    "use_syn_fusion": false,
+    "w_corr": 0.1,
+    "w_comp_task": 0.5,
+    "w_rec": 0.3,
+    "w_distill": 0.0,
+    "w_rel": 0.0,
+    "w_uni": 0.25,
+    "w_rank": 0.1,
+    "config_name": "G02_fixedvar",
+    "factors": {
+      "R": 1,
+      "D": 1,
+      "U": 1
+    },
+    "use_cm_mlr": true,
+    "use_priv_distill": true,
+    "use_evidential": true,
+    "use_cons_gate": false,
+    "phase": "phase6",
+    "description": "G02 Fixed-Variance Auxiliary Control (var=1.0 in Beta-NLL -> homoscedastic 0.5*MSE at exact G02 scale, isolating sample-level heteroscedasticity).",
+    "use_rec_comp_bias": false,
+    "use_rec_comp_gate": false,
+    "uncertainty_source": "post_recovery",
+    "use_branch_prediction": true,
+    "use_branch_supervision": true,
+    "use_variance_head": false,
+    "use_beta_nll": true,
+    "use_variance_routing": false,
+    "use_ranking_loss": false,
+    "use_complete_branch": true,
+    "use_local_reconstruction": true,
+    "parent_config": "G02",
+    "fixed_var_value": 1.0,
+    "bert_pretrained": "bert-base-chinese",
+    "input_length": [
+      39,
+      55,
+      400
+    ],
+    "input_dims": [
+      768,
+      709,
+      33
+    ]
+  },
+  "dataset_version": {
+    "path": "/mnt/sda/ubuntu/lkx/papers/paper_fre1/data/sims/unaligned_39.pkl",
+    "sha1": "a00c73e92f66896403c09dbad63e242d5af756f8"
+  },
+  "best_val_epoch": 37,
+  "checkpoint_type": "raw",
+  "checkpoint_path": "/mnt/sda/ubuntu/lkx/papers/paper_fre1/results/convergence/phase6/checkpoints/G02_fixedvar_sims_s1111.pt",
+  "checkpoint_reload_mae_diff": 0.0,
+  "checkpoint_selection_metrics": {
+    "Mult_acc_2": 76.4254,
+    "Mult_acc_3": 64.8575,
+    "Mult_acc_5": 41.6118,
+    "F1_true": 76.662,
+    "F1_legacy": 76.1889,
+    "MAE": 0.4073,
+    "Corr": 0.6172
+  },
+  "architecture_selection_metrics": {
+    "Mult_acc_2": 75.2522,
+    "Mult_acc_3": 65.3948,
+    "Mult_acc_5": 43.0592,
+    "F1_true": 75.4465,
+    "F1_legacy": 75.0579,
+    "MAE": 0.4153,
+    "Corr": 0.596
+  },
+  "per_mask_seed_avg": {
+    "2026": {
+      "Mult_acc_2": 74.9781,
+      "Mult_acc_3": 65.4825,
+      "Mult_acc_5": 43.2237,
+      "F1_true": 75.165,
+      "F1_legacy": 74.7911,
+      "MAE": 0.417,
+      "Corr": 0.5885
+    },
+    "2027": {
+      "Mult_acc_2": 75.5263,
+      "Mult_acc_3": 65.307,
+      "Mult_acc_5": 42.8947,
+      "F1_true": 75.7279,
+      "F1_legacy": 75.3247,
+      "MAE": 0.4137,
+      "Corr": 0.6034
+    }
+  },
+  "per_rate_metrics": {
+    "0.0": {
+      "Mult_acc_2": 78.0702,
+      "Mult_acc_3": 69.0789,
+      "Mult_acc_5": 46.0526,
+      "F1_true": 78.6437,
+      "F1_legacy": 77.4966,
+      "MAE": 0.3678,
+      "Corr": 0.6878
+    },
+    "0.1": {
+      "Mult_acc_2": 76.0965,
+      "Mult_acc_3": 68.2018,
+      "Mult_acc_5": 45.7236,
+      "F1_true": 76.6758,
+      "F1_legacy": 75.5172,
+      "MAE": 0.3765,
+      "Corr": 0.6704
+    },
+    "0.2": {
+      "Mult_acc_2": 76.2062,
+      "Mult_acc_3": 68.2018,
+      "Mult_acc_5": 46.9298,
+      "F1_true": 76.7918,
+      "F1_legacy": 75.6206,
+      "MAE": 0.3851,
+      "Corr": 0.6442
+    },
+    "0.3": {
+      "Mult_acc_2": 75.0,
+      "Mult_acc_3": 67.215,
+      "Mult_acc_5": 45.943,
+      "F1_true": 75.5652,
+      "F1_legacy": 74.4348,
+      "MAE": 0.3906,
+      "Corr": 0.64
+    },
+    "0.4": {
+      "Mult_acc_2": 76.4254,
+      "Mult_acc_3": 68.0922,
+      "Mult_acc_5": 46.0526,
+      "F1_true": 76.8413,
+      "F1_legacy": 76.0095,
+      "MAE": 0.3894,
+      "Corr": 0.6398
+    },
+    "0.5": {
+      "Mult_acc_2": 74.6711,
+      "Mult_acc_3": 65.4605,
+      "Mult_acc_5": 43.6403,
+      "F1_true": 74.9826,
+      "F1_legacy": 74.3595,
+      "MAE": 0.4124,
+      "Corr": 0.6062
+    },
+    "0.6": {
+      "Mult_acc_2": 75.6579,
+      "Mult_acc_3": 66.0088,
+      "Mult_acc_5": 42.8728,
+      "F1_true": 75.8234,
+      "F1_legacy": 75.4923,
+      "MAE": 0.4176,
+      "Corr": 0.5984
+    },
+    "0.7": {
+      "Mult_acc_2": 74.7807,
+      "Mult_acc_3": 63.5965,
+      "Mult_acc_5": 42.4342,
+      "F1_true": 74.7036,
+      "F1_legacy": 74.8578,
+      "MAE": 0.4357,
+      "Corr": 0.5561
+    },
+    "0.8": {
+      "Mult_acc_2": 73.136,
+      "Mult_acc_3": 59.5395,
+      "Mult_acc_5": 37.6097,
+      "F1_true": 72.6636,
+      "F1_legacy": 73.6083,
+      "MAE": 0.4751,
+      "Corr": 0.4873
+    },
+    "0.9": {
+      "Mult_acc_2": 72.478,
+      "Mult_acc_3": 58.5526,
+      "Mult_acc_5": 33.3333,
+      "F1_true": 71.7739,
+      "F1_legacy": 73.1822,
+      "MAE": 0.5029,
+      "Corr": 0.4294
+    }
+  },
+  "band_metrics": {
+    "clean_0.0": {
+      "Mult_acc_2": 78.0702,
+      "Mult_acc_3": 69.0789,
+      "Mult_acc_5": 46.0526,
+      "F1_true": 78.6437,
+      "F1_legacy": 77.4966,
+      "MAE": 0.3678,
+      "Corr": 0.6878
+    },
+    "low_0.1_0.3": {
+      "Mult_acc_2": 75.7676,
+      "Mult_acc_3": 67.8729,
+      "Mult_acc_5": 46.1988,
+      "F1_true": 76.3443,
+      "F1_legacy": 75.1909,
+      "MAE": 0.3841,
+      "Corr": 0.6515
+    },
+    "medium_0.4_0.6": {
+      "Mult_acc_2": 75.5848,
+      "Mult_acc_3": 66.5205,
+      "Mult_acc_5": 44.1886,
+      "F1_true": 75.8824,
+      "F1_legacy": 75.2871,
+      "MAE": 0.4065,
+      "Corr": 0.6148
+    },
+    "high_0.7_0.9": {
+      "Mult_acc_2": 73.4649,
+      "Mult_acc_3": 60.5629,
+      "Mult_acc_5": 37.7924,
+      "F1_true": 73.047,
+      "F1_legacy": 73.8828,
+      "MAE": 0.4712,
+      "Corr": 0.4909
+    },
+    "extreme_0.8_0.9": {
+      "Mult_acc_2": 72.807,
+      "Mult_acc_3": 59.046,
+      "Mult_acc_5": 35.4715,
+      "F1_true": 72.2188,
+      "F1_legacy": 73.3953,
+      "MAE": 0.489,
+      "Corr": 0.4584
+    }
+  },
+  "loss_diagnostics": {
+    "at_best_val_epoch": {
+      "task_loss": 0.14533,
+      "branch_beta_nll_loss": 0.06868,
+      "branch_sl1_loss": 0.07657,
+      "ranking_loss": "inactive",
+      "complete_task_loss": 0.03643,
+      "complete_branch_aux_loss": 0.02958,
+      "reconstruction_loss": 0.1627,
+      "total_loss": 0.24867
+    },
+    "at_final_epoch": {
+      "task_loss": 0.12808,
+      "branch_beta_nll_loss": 0.05867,
+      "branch_sl1_loss": 0.06833,
+      "ranking_loss": "inactive",
+      "complete_task_loss": 0.02864,
+      "complete_branch_aux_loss": 0.02473,
+      "reconstruction_loss": 0.15711,
+      "total_loss": 0.22128
+    }
+  },
+  "parameter_counts": {
+    "total_parameters": 104566297,
+    "non_bert_parameters": 2298649,
+    "active_parameters": 104267786,
+    "active_non_bert_parameters": 2000138,
+    "inference_active_non_bert_parameters": 2000138,
+    "inactive_parameter_names": [
+      "rec_key_bias_scale",
+      "rec_alpha_keep",
+      "rel_temp",
+      "rel_comp_bias",
+      "rel_prior",
+      "fuse_token",
+      "fuse_key_bias_scale",
+      "rec_delta_refine.weight",
+      "rec_delta_refine.bias",
+      "fuse_blocks.0.norm1.weight",
+      "fuse_blocks.0.norm1.bias",
+      "fuse_blocks.0.attn.q_proj.weight",
+      "fuse_blocks.0.attn.k_proj.weight",
+      "fuse_blocks.0.attn.v_proj.weight",
+      "fuse_blocks.0.attn.out_proj.weight",
+      "fuse_blocks.0.attn.out_proj.bias",
+      "fuse_blocks.0.norm2.weight",
+      "fuse_blocks.0.norm2.bias",
+      "fuse_blocks.0.ffn.0.weight",
+      "fuse_blocks.0.ffn.0.bias",
+      "fuse_blocks.0.ffn.3.weight",
+      "fuse_blocks.0.ffn.3.bias",
+      "fuse_blocks.1.norm1.weight",
+      "fuse_blocks.1.norm1.bias",
+      "fuse_blocks.1.attn.q_proj.weight",
+      "fuse_blocks.1.attn.k_proj.weight",
+      "fuse_blocks.1.attn.v_proj.weight",
+      "fuse_blocks.1.attn.out_proj.weight",
+      "fuse_blocks.1.attn.out_proj.bias",
+      "fuse_blocks.1.norm2.weight",
+      "fuse_blocks.1.norm2.bias",
+      "fuse_blocks.1.ffn.0.weight",
+      "fuse_blocks.1.ffn.0.bias",
+      "fuse_blocks.1.ffn.3.weight",
+      "fuse_blocks.1.ffn.3.bias",
+      "fuse_norm.weight",
+      "fuse_norm.bias",
+      "syn_pred_head.0.weight",
+      "syn_pred_head.0.bias",
+      "syn_pred_head.3.weight",
+      "syn_pred_head.3.bias",
+      "cons_gate.0.weight",
+      "cons_gate.0.bias",
+      "cons_gate.2.weight",
+      "cons_gate.2.bias"
+    ]
+  },
+  "total_parameters": 104566297,
+  "non_bert_parameters": 2298649,
+  "active_parameters": 104267786,
+  "active_non_bert_parameters": 2000138,
+  "inference_active_non_bert_parameters": 2000138,
+  "peak_gpu_memory_mb": 4797.59,
+  "training_seconds": 660.86,
+  "status": "completed"
+}

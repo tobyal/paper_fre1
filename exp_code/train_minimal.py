@@ -21,8 +21,9 @@ from exp_code.train_converge import DATASET_SHA1, get_git_commit, evaluate_arch_
 from exp_code.care_minimal import CAREMSA_Minimal, CARELoss_Minimal
 
 
-def append_phase5_ledger(row: dict):
-    ledger_path = os.path.join(ROOT, "results/convergence/phase5/ledger.csv")
+def append_phase5_ledger(row: dict, ledger_path: str = None):
+    if not ledger_path:
+        ledger_path = os.path.join(ROOT, "results/convergence/phase5/ledger.csv")
     os.makedirs(os.path.dirname(ledger_path), exist_ok=True)
     fields = [
         "experiment_id", "config_name", "dataset", "training_seed",
@@ -43,8 +44,8 @@ def append_phase5_ledger(row: dict):
 def run_train_val(args):
     if not args.val_only:
         raise RuntimeError("Phase 5B strictly requires --val_only (test-set evaluation is forbidden).")
-    if args.dataset not in ("mosi", "sims"):
-        raise ValueError(f"Phase 5B only permits mosi or sims, got {args.dataset}")
+    if args.dataset not in ("mosi", "sims", "mosei"):
+        raise ValueError(f"Only permits mosi, sims, or mosei, got {args.dataset}")
 
     t0 = time.time()
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
@@ -282,7 +283,7 @@ def run_train_val(args):
         "training_seconds": train_sec,
         "status": "completed",
         "out_json": args.out,
-    })
+    }, ledger_path=args.ledger_path)
 
     print(
         f"=== DONE P5B:{config_name} {args.dataset} s{seed} ({train_sec:.1f}s, trNB={param_info['active_non_bert_parameters']/1e6:.2f}M, infNB={param_info['inference_active_non_bert_parameters']/1e6:.2f}M, peakGPU={peak_gpu_mb:.0f}MB) | "
@@ -297,7 +298,7 @@ def run_train_val(args):
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("--config", type=str, required=True)
-    p.add_argument("--dataset", type=str, required=True, choices=["mosi", "sims"])
+    p.add_argument("--dataset", type=str, required=True, choices=["mosi", "sims", "mosei"])
     p.add_argument("--seed", type=int, default=1111)
     p.add_argument("--epochs", type=int, default=45)
     p.add_argument("--val_only", action="store_true", default=True)
@@ -306,5 +307,6 @@ if __name__ == "__main__":
     p.add_argument("--checkpoint_path", type=str, default=None)
     p.add_argument("--eval_mask_seeds", type=str, default="2026,2027")
     p.add_argument("--out", type=str, required=True)
+    p.add_argument("--ledger_path", type=str, default=None)
     args = p.parse_args()
     run_train_val(args)

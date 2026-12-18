@@ -1,0 +1,10 @@
+{
+  "RECAP-MSA": {
+    "cpu_float32_max_abs": 4.563480615615845e-08,
+    "input_grad_max_abs": 2.8421709430404007e-13
+  },
+  "LNLN": {
+    "cpu_float32_max_abs": 4.936009645462036e-08,
+    "input_grad_max_abs": 2.5579538487363607e-13
+  }
+}

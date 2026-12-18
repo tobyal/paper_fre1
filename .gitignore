@@ -29,3 +29,6 @@ results/convergence/phase4/logs/
 *.npz
 results/convergence/phase5/checkpoints/
 results/convergence/phase5/logs/
+baseline/ALMT/
+results/convergence/phase6/checkpoints/
+results/convergence/phase6/logs/

@@ -1,0 +1,10 @@
+dataset,method,source,MAE,Corr,url
+mosi,RECAP,published_only,1.03,0.544,https://ojs.aaai.org/index.php/AAAI/article/view/39349
+sims,RECAP,published_only,0.499,0.417,https://ojs.aaai.org/index.php/AAAI/article/view/39349
+mosei,RECAP,published_only,0.659,0.599,https://ojs.aaai.org/index.php/AAAI/article/view/39349
+mosi,TF-Mamba,published_only,1.035,0.548,https://aclanthology.org/2025.findings-emnlp.602.pdf
+sims,TF-Mamba,published_only,0.512,0.386,https://aclanthology.org/2025.findings-emnlp.602.pdf
+mosei,TF-Mamba,published_only,0.673,0.578,https://aclanthology.org/2025.findings-emnlp.602.pdf
+mosi,SemMSA,published_only,1.011,0.55,https://github.com/peacelwh/SemMSA#main-results
+sims,SemMSA,published_only,0.474,0.501,https://github.com/peacelwh/SemMSA#main-results
+mosei,SemMSA,published_only,0.648,0.601,https://github.com/peacelwh/SemMSA#main-results

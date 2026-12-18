@@ -1,0 +1,18 @@
+{
+  "python": "3.10.17 | packaged by conda-forge | (main, Apr 10 2025, 22:19:12) [GCC 13.3.0]",
+  "packages": {
+    "torch": "2.3.1+cu118",
+    "numpy": "2.2.6",
+    "pandas": "2.2.3",
+    "scikit-learn": "1.6.1",
+    "transformers": "4.36.0",
+    "einops": "0.8.2",
+    "PyYAML": "6.0.3"
+  },
+  "upstream": {
+    "ALMT": "da9461071f21e75eb8bf2bedff14ac23f5954605",
+    "RECAP-MSA": "0722638",
+    "LNLN": "80a052c"
+  },
+  "committed_base": "6d4cd64eded657993cf465e0f97e6651af107ec8"
+}

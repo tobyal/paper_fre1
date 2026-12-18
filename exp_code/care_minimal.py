@@ -49,9 +49,11 @@ class CAREMSA_Minimal(CAREMSA_Refine):
         self.use_cons_gate = bool(cfg.get("use_cons_gate", True))
         self.use_complete_branch = bool(cfg.get("use_complete_branch", True))
         self.use_local_reconstruction = bool(cfg.get("use_local_reconstruction", True))
+        self.use_cross_modal_attn = bool(cfg.get("use_cross_modal_attn", True))
+        self.fixed_var_value = cfg.get("fixed_var_value", None)
 
-        if self.use_beta_nll or self.use_variance_routing:
-            assert self.use_variance_head, "use_beta_nll / use_variance_routing require use_variance_head=True"
+        if (self.use_beta_nll and self.fixed_var_value is None) or self.use_variance_routing:
+            assert self.use_variance_head, "use_beta_nll (learned var) / use_variance_routing require use_variance_head=True"
         if self.use_cons_gate:
             assert self.use_syn_fusion, "use_cons_gate requires use_syn_fusion=True"
 
@@ -72,12 +74,21 @@ class CAREMSA_Minimal(CAREMSA_Refine):
                 tokens.append(tok)
                 if self.use_rec_comp_bias:
                     key_biases.append(bias_scale * torch.log(comp[:, m_idx:m_idx+1] + 0.05).expand(B, self.K))
-            x_rec = torch.cat(tokens, dim=1)
-            kb_rec = torch.cat(key_biases, dim=1) if self.use_rec_comp_bias else None
-            for blk in self.rec_blocks:
-                x_rec = blk(x_rec, key_bias=kb_rec)
-            x_rec = self.rec_norm(x_rec)
-            rec_chunks = x_rec.chunk(3, dim=1)
+            if self.use_cross_modal_attn:
+                x_rec = torch.cat(tokens, dim=1)
+                kb_rec = torch.cat(key_biases, dim=1) if self.use_rec_comp_bias else None
+                for blk in self.rec_blocks:
+                    x_rec = blk(x_rec, key_bias=kb_rec)
+                x_rec = self.rec_norm(x_rec)
+                rec_chunks = x_rec.chunk(3, dim=1)
+            else:
+                # G06: Strict intra-modality block-diagonal self-attention (ZERO cross-modal leakage)
+                x_rec = torch.stack(tokens, dim=1).reshape(B * 3, self.K, self.D)
+                kb_rec = torch.stack(key_biases, dim=1).reshape(B * 3, self.K) if self.use_rec_comp_bias else None
+                for blk in self.rec_blocks:
+                    x_rec = blk(x_rec, key_bias=kb_rec)
+                x_rec = self.rec_norm(x_rec)
+                rec_chunks = x_rec.view(B, 3, self.K, self.D).unbind(dim=1)
             alpha_keep = torch.sigmoid(self.rec_alpha_keep) if self.use_rec_comp_gate else None
             hat_latents = []
             for m_idx, (hm, rc) in enumerate(zip(raw_latents, rec_chunks)):
@@ -244,6 +255,7 @@ class CARELoss_Minimal(CARELoss):
         self.use_ranking_loss = bool(cfg.get("use_ranking_loss", True))
         self.use_complete_branch = bool(cfg.get("use_complete_branch", True))
         self.use_local_reconstruction = bool(cfg.get("use_local_reconstruction", True))
+        self.fixed_var_value = cfg.get("fixed_var_value", None)
 
     def _branch_aux_loss(self, out_dict, y):
         """
@@ -257,7 +269,10 @@ class CARELoss_Minimal(CARELoss):
         l_sl1 = None
         total_aux = mu.new_tensor(0.0)
         if self.use_beta_nll:
-            var = out_dict["uni_var"].float()
+            if self.fixed_var_value is not None:
+                var = torch.full_like(mu, float(self.fixed_var_value))
+            else:
+                var = out_dict["uni_var"].float()
             l_nll = beta_nll_loss(mu / self.label_std, var, y3 / self.label_std, beta=0.5)
             total_aux = total_aux + l_nll
         if self.use_branch_supervision:

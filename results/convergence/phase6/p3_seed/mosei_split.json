@@ -1,0 +1,18 @@
+{
+  "train": {
+    "n": 16326,
+    "distinct_ids": 16326
+  },
+  "valid": {
+    "n": 1871,
+    "distinct_ids": 1871
+  },
+  "test": {
+    "n": 4659,
+    "distinct_ids": 4659
+  },
+  "train_valid_overlap": 0,
+  "train_test_overlap": 0,
+  "valid_test_overlap": 0,
+  "drop_masks_checked": true
+}
