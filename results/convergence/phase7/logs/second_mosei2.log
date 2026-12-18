@@ -1,0 +1,13 @@
+/mnt/sda/ubuntu/anaconda3/envs/lkx_torch2.1/lib/python3.10/site-packages/transformers/utils/generic.py:441: UserWarning: torch.utils._pytree._register_pytree_node is deprecated. Please use torch.utils._pytree.register_pytree_node instead.
+  _torch_pytree._register_pytree_node(
+/mnt/sda/ubuntu/anaconda3/envs/lkx_torch2.1/lib/python3.10/site-packages/transformers/utils/generic.py:309: UserWarning: torch.utils._pytree._register_pytree_node is deprecated. Please use torch.utils._pytree.register_pytree_node instead.
+  _torch_pytree._register_pytree_node(
+/mnt/sda/ubuntu/anaconda3/envs/lkx_torch2.1/lib/python3.10/site-packages/huggingface_hub/file_download.py:943: FutureWarning: `resume_download` is deprecated and will be removed in version 1.0.0. Downloads always resume when possible. If you want to force a new download, use `force_download=True`.
+  warnings.warn(
+FP32 mean rounding check G02_mosei_s1111 2.384185791015625e-07
+saved G02_mosei_s1111 4659 20 89.44
+FP32 mean rounding check G02_mosei_s1112 2.384185791015625e-07
+saved G02_mosei_s1112 4659 20 83.41
+FP32 mean rounding check G02_mosei_s1113 2.384185791015625e-07
+saved G02_mosei_s1113 4659 20 82.86
+DONE mosei 3

@@ -32,3 +32,6 @@ results/convergence/phase5/logs/
 baseline/ALMT/
 results/convergence/phase6/checkpoints/
 results/convergence/phase6/logs/
+
+results/convergence/phase7/checkpoints/
+results/convergence/phase7/logs/

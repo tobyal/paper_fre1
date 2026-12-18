@@ -1,0 +1,16 @@
+/mnt/sda/ubuntu/anaconda3/envs/lkx_torch2.1/lib/python3.10/site-packages/transformers/utils/generic.py:441: UserWarning: torch.utils._pytree._register_pytree_node is deprecated. Please use torch.utils._pytree.register_pytree_node instead.
+  _torch_pytree._register_pytree_node(
+/mnt/sda/ubuntu/anaconda3/envs/lkx_torch2.1/lib/python3.10/site-packages/transformers/utils/generic.py:309: UserWarning: torch.utils._pytree._register_pytree_node is deprecated. Please use torch.utils._pytree.register_pytree_node instead.
+  _torch_pytree._register_pytree_node(
+/mnt/sda/ubuntu/anaconda3/envs/lkx_torch2.1/lib/python3.10/site-packages/huggingface_hub/file_download.py:943: FutureWarning: `resume_download` is deprecated and will be removed in version 1.0.0. Downloads always resume when possible. If you want to force a new download, use `force_download=True`.
+  warnings.warn(
+Traceback (most recent call last):
+  File "/mnt/sda/ubuntu/lkx/papers/paper_fre1/scripts/eval_phase7_locked.py", line 176, in <module>
+    evaluate(args.dataset,args.seeds)
+  File "/mnt/sda/ubuntu/lkx/papers/paper_fre1/scripts/eval_phase7_locked.py", line 162, in evaluate
+    predict(r,cache)
+  File "/mnt/sda/ubuntu/anaconda3/envs/lkx_torch2.1/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 115, in decorate_context
+    return func(*args, **kwargs)
+  File "/mnt/sda/ubuntu/lkx/papers/paper_fre1/scripts/eval_phase7_locked.py", line 136, in predict
+    assert np.array_equal(arrays['sentiment_preds'],arrays['uni_mu'].mean(2))
+AssertionError

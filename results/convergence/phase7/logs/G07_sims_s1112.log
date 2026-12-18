@@ -1,0 +1,17 @@
+/mnt/sda/ubuntu/anaconda3/envs/lkx_torch2.1/lib/python3.10/site-packages/transformers/utils/generic.py:441: UserWarning: torch.utils._pytree._register_pytree_node is deprecated. Please use torch.utils._pytree.register_pytree_node instead.
+  _torch_pytree._register_pytree_node(
+/mnt/sda/ubuntu/anaconda3/envs/lkx_torch2.1/lib/python3.10/site-packages/transformers/utils/generic.py:309: UserWarning: torch.utils._pytree._register_pytree_node is deprecated. Please use torch.utils._pytree.register_pytree_node instead.
+  _torch_pytree._register_pytree_node(
+/mnt/sda/ubuntu/anaconda3/envs/lkx_torch2.1/lib/python3.10/site-packages/huggingface_hub/file_download.py:943: FutureWarning: `resume_download` is deprecated and will be removed in version 1.0.0. Downloads always resume when possible. If you want to force a new download, use `force_download=True`.
+  warnings.warn(
+[P5B:G07 sims s1112] ep= 1/45 tr=1.4509 rawVal=0.5337 emaVal=n/a best=0.5337@ep1(raw) t=13.8s
+[P5B:G07 sims s1112] ep= 5/45 tr=0.7430 rawVal=0.4671 emaVal=0.4721 best=0.4671@ep5(raw) t=43.4s
+[P5B:G07 sims s1112] ep=10/45 tr=0.4538 rawVal=0.4374 emaVal=0.4358 best=0.4358@ep10(ema) t=85.7s
+[P5B:G07 sims s1112] ep=15/45 tr=0.3542 rawVal=0.4292 emaVal=0.4266 best=0.4247@ep14(raw) t=128.4s
+[P5B:G07 sims s1112] ep=20/45 tr=0.3254 rawVal=0.4265 emaVal=0.4224 best=0.4219@ep19(ema) t=170.2s
+[P5B:G07 sims s1112] ep=25/45 tr=0.2687 rawVal=0.4101 emaVal=0.4088 best=0.4088@ep25(ema) t=213.7s
+[P5B:G07 sims s1112] ep=30/45 tr=0.2384 rawVal=0.4040 emaVal=0.4032 best=0.4032@ep30(ema) t=257.2s
+[P5B:G07 sims s1112] ep=35/45 tr=0.2033 rawVal=0.4084 emaVal=0.4027 best=0.4027@ep33(ema) t=299.2s
+[P5B:G07 sims s1112] ep=40/45 tr=0.2068 rawVal=0.4031 emaVal=0.4047 best=0.4027@ep33(ema) t=334.5s
+[P5B:G07 sims s1112] ep=45/45 tr=0.1996 rawVal=0.4063 emaVal=0.4050 best=0.4027@ep33(ema) t=364.7s
+=== DONE P5B:G07 sims s1112 (374.3s, trNB=2.00M, infNB=2.00M, peakGPU=4797MB) | bestEp=33(ema) ckptMAE=0.4027 | ArchVal(10r x 2ms): MAE=0.4224 Corr=0.5795 | Clean=0.3740 Low=0.3921 Med=0.4232 High=0.4683 Ext=0.4809 ===

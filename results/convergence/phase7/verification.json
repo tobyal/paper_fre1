@@ -1,0 +1,19 @@
+{
+  "passed": true,
+  "max_cpu_gpu_mean_difference": 2.384185791015625e-07,
+  "raw_sample_condition_rows": 775653,
+  "protocol_A_B_rows": 628752,
+  "core_cells": 528,
+  "branch_performance_rows": 2112,
+  "paired_sample_alignment_groups": 240,
+  "invalid_pearson_pairs": {
+    "G06": 90
+  },
+  "max_mae_rounding_delta": 4.9996714788225205e-05,
+  "max_replay_delta": 0.0,
+  "p3_max_delta": 4.94604357471e-12,
+  "raw_predictions": 33,
+  "official_new": 6,
+  "official_reused": 33,
+  "paired_rows_checked": 250
+}

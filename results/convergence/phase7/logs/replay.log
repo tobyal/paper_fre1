@@ -1,0 +1,63 @@
+/mnt/sda/ubuntu/anaconda3/envs/lkx_torch2.1/lib/python3.10/site-packages/transformers/utils/generic.py:441: UserWarning: torch.utils._pytree._register_pytree_node is deprecated. Please use torch.utils._pytree.register_pytree_node instead.
+  _torch_pytree._register_pytree_node(
+/mnt/sda/ubuntu/anaconda3/envs/lkx_torch2.1/lib/python3.10/site-packages/transformers/utils/generic.py:309: UserWarning: torch.utils._pytree._register_pytree_node is deprecated. Please use torch.utils._pytree.register_pytree_node instead.
+  _torch_pytree._register_pytree_node(
+G02_mosei_s1111 20
+G02_mosei_s1112 20
+G02_mosei_s1113 20
+G02_mosei_s1114 20
+G02_mosei_s1115 20
+G02_mosi_s1111 20
+G02_mosi_s1112 20
+G02_mosi_s1113 20
+G02_mosi_s1114 20
+G02_mosi_s1115 20
+G02_sims_s1111 20
+G02_sims_s1112 20
+G02_sims_s1113 20
+G02_sims_s1114 20
+G02_sims_s1115 20
+G03_mosi_s1111 20
+G03_mosi_s1112 20
+G03_mosi_s1113 20
+G03_sims_s1111 20
+G03_sims_s1112 20
+G03_sims_s1113 20
+G06_mosi_s1111 16
+G06_mosi_s1112 16
+G06_mosi_s1113 16
+G06_sims_s1111 16
+G06_sims_s1112 16
+G06_sims_s1113 16
+G07_mosi_s1111 21
+G07_mosi_s1112 21
+G07_mosi_s1113 21
+G07_sims_s1111 21
+G07_sims_s1112 21
+G07_sims_s1113 21
+diagnostics complete 2112 621 528
+/mnt/sda/ubuntu/anaconda3/envs/lkx_torch2.1/lib/python3.10/site-packages/transformers/utils/generic.py:441: UserWarning: torch.utils._pytree._register_pytree_node is deprecated. Please use torch.utils._pytree.register_pytree_node instead.
+  _torch_pytree._register_pytree_node(
+/mnt/sda/ubuntu/anaconda3/envs/lkx_torch2.1/lib/python3.10/site-packages/transformers/utils/generic.py:309: UserWarning: torch.utils._pytree._register_pytree_node is deprecated. Please use torch.utils._pytree.register_pytree_node instead.
+  _torch_pytree._register_pytree_node(
+official validation/test and Phase 6 anchors verified 39
+P3 branch and fusion replays verified, all summaries complete
+{
+  "passed": true,
+  "max_cpu_gpu_mean_difference": 2.384185791015625e-07,
+  "raw_sample_condition_rows": 775653,
+  "protocol_A_B_rows": 628752,
+  "core_cells": 528,
+  "branch_performance_rows": 2112,
+  "paired_sample_alignment_groups": 240,
+  "invalid_pearson_pairs": {
+    "G06": 90
+  },
+  "max_mae_rounding_delta": 4.9996714788225205e-05,
+  "max_replay_delta": 0.0,
+  "p3_max_delta": 4.94604357471e-12,
+  "raw_predictions": 33,
+  "official_new": 6,
+  "official_reused": 33,
+  "paired_rows_checked": 250
+}

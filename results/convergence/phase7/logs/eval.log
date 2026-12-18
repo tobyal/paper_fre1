@@ -1,0 +1,11 @@
+/mnt/sda/ubuntu/anaconda3/envs/lkx_torch2.1/lib/python3.10/site-packages/transformers/utils/generic.py:441: UserWarning: torch.utils._pytree._register_pytree_node is deprecated. Please use torch.utils._pytree.register_pytree_node instead.
+  _torch_pytree._register_pytree_node(
+/mnt/sda/ubuntu/anaconda3/envs/lkx_torch2.1/lib/python3.10/site-packages/transformers/utils/generic.py:309: UserWarning: torch.utils._pytree._register_pytree_node is deprecated. Please use torch.utils._pytree.register_pytree_node instead.
+  _torch_pytree._register_pytree_node(
+G07_mosi_s1111 34 raw 1.0359
+G07_mosi_s1112 30 raw 1.0292
+G07_mosi_s1113 29 raw 1.0368
+G07_sims_s1111 38 raw 0.4173
+G07_sims_s1112 33 ema 0.4224
+G07_sims_s1113 22 raw 0.4182
+FROZEN 6b837e96795a887a9e3d5da5c865e8f3ecdcbd558f050c859dfc7a5adfebc338

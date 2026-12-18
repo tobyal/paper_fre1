@@ -1,0 +1,41 @@
+/mnt/sda/ubuntu/anaconda3/envs/lkx_torch2.1/lib/python3.10/site-packages/transformers/utils/generic.py:441: UserWarning: torch.utils._pytree._register_pytree_node is deprecated. Please use torch.utils._pytree.register_pytree_node instead.
+  _torch_pytree._register_pytree_node(
+/mnt/sda/ubuntu/anaconda3/envs/lkx_torch2.1/lib/python3.10/site-packages/transformers/utils/generic.py:309: UserWarning: torch.utils._pytree._register_pytree_node is deprecated. Please use torch.utils._pytree.register_pytree_node instead.
+  _torch_pytree._register_pytree_node(
+/mnt/sda/ubuntu/anaconda3/envs/lkx_torch2.1/lib/python3.10/site-packages/huggingface_hub/file_download.py:943: FutureWarning: `resume_download` is deprecated and will be removed in version 1.0.0. Downloads always resume when possible. If you want to force a new download, use `force_download=True`.
+  warnings.warn(
+FP32 mean rounding check G07_mosi_s1111 2.384185791015625e-07
+saved G07_mosi_s1111 686 21 11.2
+/mnt/sda/ubuntu/anaconda3/envs/lkx_torch2.1/lib/python3.10/site-packages/huggingface_hub/file_download.py:943: FutureWarning: `resume_download` is deprecated and will be removed in version 1.0.0. Downloads always resume when possible. If you want to force a new download, use `force_download=True`.
+  warnings.warn(
+FP32 mean rounding check G07_mosi_s1112 2.384185791015625e-07
+saved G07_mosi_s1112 686 21 9.74
+/mnt/sda/ubuntu/anaconda3/envs/lkx_torch2.1/lib/python3.10/site-packages/huggingface_hub/file_download.py:943: FutureWarning: `resume_download` is deprecated and will be removed in version 1.0.0. Downloads always resume when possible. If you want to force a new download, use `force_download=True`.
+  warnings.warn(
+FP32 mean rounding check G07_mosi_s1113 2.384185791015625e-07
+saved G07_mosi_s1113 686 21 9.32
+/mnt/sda/ubuntu/anaconda3/envs/lkx_torch2.1/lib/python3.10/site-packages/huggingface_hub/file_download.py:943: FutureWarning: `resume_download` is deprecated and will be removed in version 1.0.0. Downloads always resume when possible. If you want to force a new download, use `force_download=True`.
+  warnings.warn(
+FP32 mean rounding check G06_mosi_s1111 2.384185791015625e-07
+saved G06_mosi_s1111 686 16 7.06
+FP32 mean rounding check G06_mosi_s1112 2.384185791015625e-07
+saved G06_mosi_s1112 686 16 7.3
+FP32 mean rounding check G06_mosi_s1113 2.384185791015625e-07
+saved G06_mosi_s1113 686 16 7.18
+FP32 mean rounding check G03_mosi_s1111 2.384185791015625e-07
+saved G03_mosi_s1111 686 20 8.61
+FP32 mean rounding check G03_mosi_s1112 2.384185791015625e-07
+saved G03_mosi_s1112 686 20 8.69
+FP32 mean rounding check G03_mosi_s1113 2.384185791015625e-07
+saved G03_mosi_s1113 686 20 8.86
+FP32 mean rounding check G02_mosi_s1111 2.384185791015625e-07
+saved G02_mosi_s1111 686 20 8.78
+FP32 mean rounding check G02_mosi_s1112 2.384185791015625e-07
+saved G02_mosi_s1112 686 20 8.64
+FP32 mean rounding check G02_mosi_s1113 2.384185791015625e-07
+saved G02_mosi_s1113 686 20 8.7
+FP32 mean rounding check G02_mosi_s1114 2.384185791015625e-07
+saved G02_mosi_s1114 686 20 8.68
+FP32 mean rounding check G02_mosi_s1115 2.384185791015625e-07
+saved G02_mosi_s1115 686 20 8.41
+DONE mosi 14
