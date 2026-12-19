@@ -112,3 +112,17 @@ To rigorously isolate which mechanisms genuinely drive missing-modality robustne
 - **Implementation**: `exp_code/care_minimal.py`, `exp_code/train_minimal.py`, `configs/convergence/phase5/G01..G05.json`
 - **Diagnostics & Benchmarks**: `scripts/phase5a_inference_ablation.py`, `scripts/phase5a_branch_and_grad.py`, `scripts/preflight_phase5.py`, `scripts/run_phase5.py`, `scripts/summarize_phase5.py`
 - **Summary Artifacts**: `results/convergence/phase5/phase5_summary.json`, `results/convergence/phase5/phase5_paired_comparisons.csv`, `results/convergence/phase5/phase5_complexity_summary.csv`, `results/convergence/phase5/ledger.csv`
+
+### Phase 6: Final Performance Validation & Core Mechanism Confirmation (`G02` vs `G06` & External Baselines)
+- **Report**: [`results/convergence/phase6/PHASE6_FINAL_REPORT.md`](results/convergence/phase6/PHASE6_FINAL_REPORT.md)
+- **Key Artifacts**: `results/convergence/phase6/overall_performance.csv`, `core_ablation.csv`, `branch_predictability.csv`, `cross_modal_intervention.csv`, `missing_branch_contribution.csv`, `preprocessing_control.csv`, `SHA256SUMS`
+
+### Phase 7: Branch Supervision & Fusion Sensitivity Verification (`G07` vs `G03` vs `G02`)
+- **Report**: [`results/convergence/phase7/PHASE7_FINAL_REPORT.md`](results/convergence/phase7/PHASE7_FINAL_REPORT.md)
+- **Reproducibility**: [`results/convergence/phase7/REPRODUCE.md`](results/convergence/phase7/REPRODUCE.md)
+- **Key Artifacts**: `results/convergence/phase7/overall_performance.csv`, `branch_predictability.csv`, `branch_consistency.csv`, `fusion_sensitivity.csv`, `SHA256SUMS`
+
+### Phase 8: Branch Sentiment Supervision Target Verification on CH-SIMS (`G07` vs `G08` vs `G03`)
+- **Report**: [`results/convergence/phase8/PHASE8_FINAL_REPORT.md`](results/convergence/phase8/PHASE8_FINAL_REPORT.md)
+- **Config & Scripts**: `configs/convergence/phase8/G08.json`, `scripts/preflight_phase8.py`, `scripts/eval_and_analyze_phase8.py`
+- **Summary Artifacts**: `results/convergence/phase8/overall_performance.csv`, `branch_target_comparison.csv`, `missing_branch_predictability.csv`, `sentiment_conflict_analysis.csv`, `branch_consistency.csv`, `fusion_sensitivity.csv`, `paired_comparisons_by_seed.csv`, `phase8_summary.json`, `SHA256SUMS`

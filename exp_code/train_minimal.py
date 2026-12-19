@@ -133,11 +133,14 @@ def run_train_val(args):
             am = data["audio_valid_mask"].to(device)
             vm = data["vision_valid_mask"].to(device)
             y = data["labels"]["M"].to(device)
+            y_modal = None
+            if cfg.get("branch_target_mode", "shared") == "modality_specific":
+                y_modal = torch.cat([data["labels"]["T"], data["labels"]["A"], data["labels"]["V"]], dim=-1).to(device)
 
             optimizer.zero_grad(set_to_none=True)
             with torch.amp.autocast("cuda", dtype=torch.bfloat16, enabled=use_bf16):
                 out = model(inc, comp, a_valid_mask=am, v_valid_mask=vm)
-                loss, diag = loss_fn(out, y)
+                loss, diag = loss_fn(out, y, y_modal=y_modal)
 
             if not torch.isfinite(loss):
                 raise RuntimeError(f"Non-finite loss at ep={ep}: {diag}")

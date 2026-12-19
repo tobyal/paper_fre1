@@ -256,15 +256,23 @@ class CARELoss_Minimal(CARELoss):
         self.use_complete_branch = bool(cfg.get("use_complete_branch", True))
         self.use_local_reconstruction = bool(cfg.get("use_local_reconstruction", True))
         self.fixed_var_value = cfg.get("fixed_var_value", None)
+        self.branch_target_mode = str(cfg.get("branch_target_mode", "shared"))
+        assert self.branch_target_mode in ("shared", "modality_specific"), f"Invalid branch_target_mode: {self.branch_target_mode}"
 
-    def _branch_aux_loss(self, out_dict, y):
+    def _branch_aux_loss(self, out_dict, y, y_modal=None):
         """
         Computes decoupled branch auxiliary losses with EXACT F02 coefficients:
           - beta_nll term: beta_nll_loss(mu/label_std, var, y3/label_std, beta=0.5)
           - branch SmoothL1 term: 0.5 * smooth_l1(mu, y3, beta=beta_l1) / label_std
         """
         mu = out_dict["uni_mu"].float()
-        y3 = y.unsqueeze(1).expand_as(mu)
+        if self.branch_target_mode == "modality_specific":
+            assert y_modal is not None and y_modal.shape == mu.shape, (
+                f"modality_specific mode requires y_modal of shape {tuple(mu.shape)}, got {None if y_modal is None else tuple(y_modal.shape)}"
+            )
+            y3 = y_modal.float()
+        else:
+            y3 = y.unsqueeze(1).expand_as(mu)
         l_nll = None
         l_sl1 = None
         total_aux = mu.new_tensor(0.0)
@@ -280,7 +288,7 @@ class CARELoss_Minimal(CARELoss):
             total_aux = total_aux + l_sl1
         return total_aux, l_nll, l_sl1
 
-    def forward(self, out: dict, y: torch.Tensor):
+    def forward(self, out: dict, y: torch.Tensor, y_modal: torch.Tensor = None):
         y = y.view(-1).float()
         pred = out["sentiment_preds"].view(-1).float()
         l_task = self._task_loss(pred, y)
@@ -297,7 +305,7 @@ class CARELoss_Minimal(CARELoss):
 
         # 1. Incomplete-branch auxiliary supervision (decoupled Beta-NLL vs SmoothL1)
         if (self.use_beta_nll or self.use_branch_supervision) and self.w_uni > 0.0:
-            l_aux, l_nll, l_sl1 = self._branch_aux_loss(out, y)
+            l_aux, l_nll, l_sl1 = self._branch_aux_loss(out, y, y_modal=y_modal)
             total = total + self.w_uni * l_aux
             if l_nll is not None:
                 diag["branch_beta_nll_loss"] = float(l_nll.item())
@@ -333,7 +341,7 @@ class CARELoss_Minimal(CARELoss):
                 l_comp_main = self._task_loss(co["sentiment_preds"].view(-1).float(), y)
                 l_comp_total = l_comp_main
                 if (self.use_beta_nll or self.use_branch_supervision) and self.w_uni > 0.0:
-                    l_c_aux, _, _ = self._branch_aux_loss(co, y)
+                    l_c_aux, _, _ = self._branch_aux_loss(co, y, y_modal=y_modal)
                     l_comp_total = l_comp_total + 0.30 * l_c_aux
                     diag["complete_branch_aux_loss"] = float(l_c_aux.item())
                 total = total + self.w_comp_task * l_comp_total

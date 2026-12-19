@@ -1,0 +1,48 @@
+{
+  "config_diff_keys": [
+    "branch_target_mode",
+    "config_name",
+    "phase",
+    "description",
+    "parent_config"
+  ],
+  "check1_forward_max_diff": {
+    "pred": 0.0,
+    "mu": 0.0,
+    "hat": 0.0
+  },
+  "check2_task_and_rec_diff": {
+    "task": 0.0,
+    "rec": 0.0
+  },
+  "check3_branch_aux_diff": {
+    "inc_branch_sl1": 0.026867,
+    "comp_branch_sl1": 0.025629
+  },
+  "check4_yM_equivalence": {
+    "loss_diff": 0.0,
+    "max_grad_diff": 0.0
+  },
+  "real_g08_backward_finite": true,
+  "real_g08_var_row_max_grad": 0.0,
+  "diag_g03": {
+    "task_loss": 1.0302624702453613,
+    "branch_beta_nll_loss": "inactive",
+    "branch_sl1_loss": 0.4902748167514801,
+    "ranking_loss": "inactive",
+    "complete_task_loss": 1.1768244504928589,
+    "complete_branch_aux_loss": 0.4970950186252594,
+    "reconstruction_loss": 0.2986662983894348,
+    "total_loss": 1.830843210220337
+  },
+  "diag_g08": {
+    "task_loss": 1.0302624702453613,
+    "branch_beta_nll_loss": "inactive",
+    "branch_sl1_loss": 0.4634076952934265,
+    "ranking_loss": "inactive",
+    "complete_task_loss": 1.1691358089447021,
+    "complete_branch_aux_loss": 0.47146642208099365,
+    "reconstruction_loss": 0.2986662983894348,
+    "total_loss": 1.8202821016311646
+  }
+}

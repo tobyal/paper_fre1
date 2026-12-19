@@ -134,6 +134,9 @@ class FastTrainDataset(Dataset):
         self.vision = split_dict["vision"]
         self.audio = split_dict["audio"]
         self.labels = split_dict["labels"]
+        self.labels_T = split_dict.get("labels_T", None)
+        self.labels_A = split_dict.get("labels_A", None)
+        self.labels_V = split_dict.get("labels_V", None)
         self.base_seed = base_seed
         self.train_mode = train_mode
         self.whole_drop_prob = whole_drop_prob
@@ -208,7 +211,16 @@ class FastTrainDataset(Dataset):
             "vision": torch.from_numpy(self.vision[idx]),
             "vision_m": torch.from_numpy(self.vision_m[idx]),
             "vision_valid_mask": torch.from_numpy(self.vision_valid_mask[idx]),
-            "labels": {"M": torch.tensor([self.labels[idx]], dtype=torch.float32)},
+            "labels": (
+                {
+                    "M": torch.tensor([self.labels[idx]], dtype=torch.float32),
+                    "T": torch.tensor([self.labels_T[idx]], dtype=torch.float32),
+                    "A": torch.tensor([self.labels_A[idx]], dtype=torch.float32),
+                    "V": torch.tensor([self.labels_V[idx]], dtype=torch.float32),
+                }
+                if self.labels_T is not None and self.labels_A is not None and self.labels_V is not None
+                else {"M": torch.tensor([self.labels[idx]], dtype=torch.float32)}
+            ),
         }
 
 
